@@ -6,7 +6,6 @@
 //
 
 import Foundation
-import SwiftUI
 
 protocol LifeItemRepository {
     func fetchAll() throws -> [LifeItem]
