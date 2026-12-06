@@ -10,16 +10,23 @@ import SwiftData
 
 struct LifeItemDetailView: View {
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.modelContext) private var modelContext
+//    @Environment(\.modelContext) private var modelContext
     let lifeItem: LifeItem
     let viewModel: LifeItemViewModel
+    let valueViewModel: ValueViewModel
+    let reflectionViewModel: ReflectionViewModel
     
     @State private var isShowingEdit = false
     @State private var isShowingDeleteConfirmation = false
     
-    @Query(sort: \Reflection.createdAt, order: .reverse)
-    private var reflections: [Reflection]
+//    @Query(sort: \Reflection.createdAt, order: .reverse) private var reflections: [Reflection]
     @State private var reflectionToEdit: Reflection?
+    
+    private var linkedReflections: [Reflection] {
+        reflectionViewModel.reflections.filter {
+            $0.lifeItem?.id == lifeItem.id
+        }
+    }
     
     var body: some View {
         ScrollView {
@@ -83,10 +90,6 @@ struct LifeItemDetailView: View {
                     Text("Reflections")
                         .font(.headline)
                     
-                    let linkedReflections = reflections.filter {
-                        $0.lifeItem?.id == lifeItem.id
-                    }
-                    
                     if linkedReflections.isEmpty {
                         Text("No reflections yet")
                             .foregroundStyle(.secondary)
@@ -99,7 +102,7 @@ struct LifeItemDetailView: View {
                                         reflectionToEdit = reflection
                                     },
                                     onDelete: {
-                                        deleteReflection(reflection)
+                                        reflectionViewModel.deleteReflection(reflection)
                                     }
                                 )
                             } label: {
@@ -146,7 +149,12 @@ struct LifeItemDetailView: View {
                 }
             }
             .sheet(isPresented: $isShowingEdit) {
-                LifeItemEditView(lifeItem: lifeItem)
+                LifeItemEditView(
+                    lifeItem: lifeItem,
+                    viewModel: viewModel,
+                    valueViewModel: valueViewModel,
+                    reflectionViewModel: reflectionViewModel
+                )
             }
             .confirmationDialog(
                 "Delete this life item?",
@@ -162,17 +170,11 @@ struct LifeItemDetailView: View {
                 }
             }
             .sheet(item: $reflectionToEdit) { reflection in
-                ReflectionEditView(reflection: reflection)
+                ReflectionEditView(viewModel: reflectionViewModel, reflection: reflection)
             }
-        }
-    }
-    
-    private func deleteReflection(_ reflection: Reflection) {
-        do {
-            modelContext.delete(reflection)
-            try modelContext.save()
-        } catch {
-            print("Failed to delete Reflection: \(error)")
+            .task {
+                reflectionViewModel.loadReflections()
+            }
         }
     }
 }

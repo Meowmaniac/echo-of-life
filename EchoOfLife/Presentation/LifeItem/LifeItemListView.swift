@@ -9,11 +9,17 @@ import SwiftUI
 import SwiftData
 
 struct LifeItemListView: View {
-    @Query(sort: \LifeItem.createdAt, order: .reverse) var lifeItems: [LifeItem]
-    var viewModel: LifeItemViewModel
+    let viewModel: LifeItemViewModel
+    let valueViewModel: ValueViewModel
+    let reflectionViewModel: ReflectionViewModel
+    
     @State var showCreate = false
     @State private var itemToEdit: LifeItem?
     @State private var selectedType: LifeItemType?
+    
+    var lifeItems: [LifeItem] {
+        viewModel.items
+    }
     
     // okay for small dataset
     var filteredLifeItems: [LifeItem] {
@@ -26,8 +32,10 @@ struct LifeItemListView: View {
         }
     }
     
-    init(viewModel: LifeItemViewModel) {
+    init(viewModel: LifeItemViewModel, valueViewModel: ValueViewModel, reflectionViewModel: ReflectionViewModel) {
         self.viewModel = viewModel
+        self.valueViewModel = valueViewModel
+        self.reflectionViewModel = reflectionViewModel
     }
     
     var body: some View {
@@ -37,7 +45,9 @@ struct LifeItemListView: View {
                     NavigationLink {
                         LifeItemDetailView(
                             lifeItem: lifeItem,
-                            viewModel: viewModel
+                            viewModel: viewModel,
+                            valueViewModel: valueViewModel,
+                            reflectionViewModel: reflectionViewModel
                         )
                     } label: {
                         HStack {
@@ -50,7 +60,7 @@ struct LifeItemListView: View {
                             }
                             Spacer()
                             Button {
-                                lifeItem.isAchievement.toggle()
+                                viewModel.toggleAchievement(for: lifeItem)
                             } label: {
                                 Image(
                                     systemName: lifeItem.isAchievement
@@ -106,12 +116,23 @@ struct LifeItemListView: View {
             }
         }
         .sheet(isPresented: $showCreate) {
-            LifeItemCreateView { item in
+            LifeItemCreateView(
+                valueViewModel: valueViewModel,
+                reflectionViewModel: reflectionViewModel
+            ) { item in
                 viewModel.saveLifeItem(item)
             }
         }
         .sheet(item: $itemToEdit) { item in
-            LifeItemEditView(lifeItem: item)
+            LifeItemEditView(
+                lifeItem: item,
+                viewModel: viewModel,
+                valueViewModel: valueViewModel,
+                reflectionViewModel: reflectionViewModel
+            )
+        }
+        .task {
+            viewModel.loadLifeItems()
         }
     }
     

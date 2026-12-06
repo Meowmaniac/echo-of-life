@@ -27,7 +27,7 @@ final class LifeItem {
     var childItems: [LifeItem]
     @Relationship
     var values: [Value]
-    @Relationship(inverse: \Reflection.lifeItem)
+    @Relationship(deleteRule: .cascade, inverse: \Reflection.lifeItem)
     var reflections: [Reflection]
     
     

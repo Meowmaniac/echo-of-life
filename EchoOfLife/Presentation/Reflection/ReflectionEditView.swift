@@ -10,16 +10,24 @@ import SwiftData
 
 struct ReflectionEditView: View {
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.modelContext) private var modelContext
+//    @Environment(\.modelContext) private var modelContext
+    let viewModel: ReflectionViewModel
     
     @Bindable var reflection: Reflection
-    @State private var isPeriod: Bool = false
-    @State private var periodStart: Date = Date()
-    @State private var period: ReflectionPeriod = .day
     
-    init(reflection: Reflection) {
+    @State private var text: String
+    @State private var isPeriod: Bool
+    @State private var periodStart: Date
+    @State private var period: ReflectionPeriod
+    
+    init(viewModel: ReflectionViewModel, reflection: Reflection) {
+        self.viewModel = viewModel
         self.reflection = reflection
+        
+        _text = State(initialValue: reflection.text)
         _isPeriod = State(initialValue: reflection.periodStart != nil)
+        _periodStart = State(initialValue: reflection.periodStart ?? Date())
+        _period = State(initialValue: reflection.period ?? .day)
     }
     
     var body: some View {
@@ -51,12 +59,12 @@ struct ReflectionEditView: View {
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") {
-                        do {
-                            try modelContext.save()
-                            dismiss()
-                        } catch {
-                            print("Failed to save LifeItem: \(error)") // change later
-                        }
+                        reflection.text = text
+                        reflection.periodStart = isPeriod ? periodStart : nil
+                        reflection.period = isPeriod ? period : nil
+                        
+                        viewModel.saveReflection(reflection)
+                        dismiss()
                     }
                 }
             }

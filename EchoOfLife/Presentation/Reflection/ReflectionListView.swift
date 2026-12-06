@@ -9,10 +9,16 @@ import SwiftUI
 import SwiftData
 
 struct ReflectionListView: View {
-    @Environment(\.modelContext) private var modelContext
-    @Query(sort: \Reflection.createdAt, order: .reverse) var reflections: [Reflection]
+//    @Environment(\.modelContext) private var modelContext
+//    @Query(sort: \Reflection.createdAt, order: .reverse) var reflections: [Reflection]
+    let viewModel: ReflectionViewModel
+    
     @State private var showCreate: Bool = false
     @State private var reflectionToEdit: Reflection?
+    
+    private var reflections: [Reflection] {
+        viewModel.reflections
+    }
     
     private var sortedReflections: [Reflection] {
         reflections.sorted { $0.sortDate > $1.sortDate }
@@ -25,7 +31,7 @@ struct ReflectionListView: View {
                     ReflectionDetailView(
                         reflection: reflection,
                         onEdit: { reflectionToEdit = reflection },
-                        onDelete: { delete(reflection) }
+                        onDelete: { viewModel.deleteReflection(reflection) }
                     )
                 } label : {
                     VStack(alignment: .leading, spacing: 8) {
@@ -39,7 +45,7 @@ struct ReflectionListView: View {
                 }
                 .swipeActions(edge: .trailing) {
                     Button {
-                        delete(reflection)
+                        viewModel.deleteReflection(reflection)
                     } label: {
                         Image(systemName: "trash")
                     }
@@ -66,32 +72,15 @@ struct ReflectionListView: View {
             }
             .sheet(isPresented: $showCreate) {
                 ReflectionCreateView { newReflection in
-                    create(newReflection)
+                    viewModel.saveReflection(newReflection)
                 }
             }
             .sheet(item: $reflectionToEdit) { reflection in
-                ReflectionEditView(reflection: reflection)
+                ReflectionEditView(viewModel: viewModel, reflection: reflection)
             }
-        }
-    }
-    
-    private func create(_ reflection: Reflection) {
-        modelContext.insert(reflection)
-
-        do {
-            try modelContext.save()
-        } catch {
-            print("Can't save the context: \(error.localizedDescription)")
-        }
-    }
-    
-    private func delete(_ reflection: Reflection) {
-        modelContext.delete(reflection)
-
-        do {
-            try modelContext.save()
-        } catch {
-            print("Can't save the context: \(error.localizedDescription)")
+            .task {
+                viewModel.loadReflections()
+            }
         }
     }
 }

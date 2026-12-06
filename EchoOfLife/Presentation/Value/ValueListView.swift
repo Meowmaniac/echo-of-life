@@ -9,15 +9,17 @@ import SwiftUI
 import SwiftData
 
 struct ValueListView: View {
-    @Environment(\.modelContext) private var modelContext
-    @Query(sort: \Value.createdAt, order: .reverse) var values: [Value]
-    
-    var viewModel: LifeItemViewModel
+    let viewModel: ValueViewModel
+    let lifeItemViewModel: LifeItemViewModel
+    let reflectionViewModel: ReflectionViewModel
     
     @State var showCreate: Bool = false
     @State var valueToEdit: Value?
-    
     @State private var showArchived: Bool = false
+    
+    private var values: [Value] {
+        viewModel.values
+    }
     
     var filteredValues: [Value] {
         if showArchived {
@@ -37,16 +39,18 @@ struct ValueListView: View {
                 NavigationLink {
                     ValueDetailView(
                         value: value,
-                        lifeItemViewModel: viewModel,
+                        lifeItemViewModel: lifeItemViewModel,
+                        valueViewModel: viewModel,
+                        reflectionViewModel: reflectionViewModel,
                         onEdit: { valueToEdit = value },
-                        onDelete: { delete(value) }
+                        onDelete: { viewModel.deleteValue(value) }
                     )
                 } label: {
                     Text(value.name)
                 }
                 .swipeActions(edge: .trailing) {
                     Button {
-                        delete(value)
+                        viewModel.deleteValue(value)
                     } label: {
                         Image(systemName: "trash")
                     }
@@ -80,32 +84,15 @@ struct ValueListView: View {
             }
             .sheet(isPresented: $showCreate) {
                 ValueCreateView { newValue in
-                    create(newValue)
+                    viewModel.saveValue(newValue)
                 }
             }
             .sheet(item: $valueToEdit) { value in
-                ValueEditView(value: value)
+                ValueEditView(value: value, viewModel: viewModel)
             }
-        }
-    }
-    
-    private func delete(_ value: Value) {
-        modelContext.delete(value)
-
-        do {
-            try modelContext.save()
-        } catch {
-            print("Can't save the context: \(error.localizedDescription)")
-        }
-    }
-    
-    private func create(_ value: Value) {
-        modelContext.insert(value)
-
-        do {
-            try modelContext.save()
-        } catch {
-            print("Can't save the context: \(error.localizedDescription)")
+            .task {
+                viewModel.loadValues()
+            }
         }
     }
 }

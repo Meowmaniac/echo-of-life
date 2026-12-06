@@ -6,12 +6,16 @@
 //
 
 import SwiftUI
-import SwiftData
 
 struct LifeItemCreateView: View {
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.modelContext) private var modelContext
-    @Query(filter: #Predicate<Value> { $0.archivedAt == nil }, sort: \Value.name) private var values: [Value]
+
+    let valueViewModel: ValueViewModel
+    let reflectionViewModel: ReflectionViewModel
+
+    private var values: [Value] {
+        valueViewModel.activeValues
+    }
 
     @State private var title = ""
     @State private var details = ""
@@ -129,25 +133,20 @@ struct LifeItemCreateView: View {
 
                         onSave(item)
                         
-                        if !reflectionText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                            let reflection = Reflection(
-                                text: reflectionText.trimmingCharacters(in: .whitespacesAndNewlines),
-                                lifeItem: item
+                        let text = reflectionText.trimmingCharacters(in: .whitespacesAndNewlines)
+                        if !text.isEmpty {
+                            reflectionViewModel.saveReflection(
+                                Reflection(text: text, lifeItem: item)
                             )
-                            
-                            modelContext.insert(reflection)
-
-                            do {
-                                try modelContext.save()
-                            } catch {
-                                print("Can't save the context: \(error.localizedDescription)")
-                            }
                         }
-                        
+
                         dismiss()
                     }
                     .disabled(title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 }
+            }
+            .task {
+                valueViewModel.loadActiveValues()
             }
         }
     }

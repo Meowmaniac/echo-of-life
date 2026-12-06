@@ -9,9 +9,24 @@ import SwiftUI
 import SwiftData
 
 struct ValueEditView: View {
-    @Environment(\.modelContext) private var modelContext
+//    @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
     @Bindable var value: Value
+    
+    let viewModel: ValueViewModel
+    
+    @State private var name: String
+    @State private var details: String
+    @State private var archivedAt: Date?
+    
+    init(value: Value, viewModel: ValueViewModel) {
+        self.value = value
+        self.viewModel = viewModel
+        
+        _name = State(initialValue: value.name)
+        _details = State(initialValue: value.details ?? "")
+        _archivedAt = State(initialValue: value.archivedAt)
+    }
     
     var body: some View {
         NavigationStack {
@@ -44,12 +59,12 @@ struct ValueEditView: View {
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") {
-                        do {
-                            try modelContext.save()
-                            dismiss()
-                        } catch {
-                            print("Can't save the context: \(error.localizedDescription)")
-                        }
+                        value.name = name
+                        value.details = details.isEmpty ? nil : details
+                        value.archivedAt = archivedAt
+                        
+                        viewModel.saveValue(value)
+                        dismiss()
                     }
                 }
             }

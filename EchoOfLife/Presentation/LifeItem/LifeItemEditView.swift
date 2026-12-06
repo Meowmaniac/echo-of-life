@@ -10,22 +10,25 @@ import SwiftData
 
 struct LifeItemEditView: View {
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.modelContext) private var modelContext
-    @Query(filter: #Predicate<Value> { $0.archivedAt == nil }, sort: \Value.name) private var values: [Value]
-    
+
     @Bindable var lifeItem: LifeItem
+    let viewModel: LifeItemViewModel
+    let valueViewModel: ValueViewModel
+    let reflectionViewModel: ReflectionViewModel
+
     @State private var isOccured = false
     @State private var dateOccurred = Date()
-    
-    @Query(sort: \Reflection.createdAt, order: .reverse)
-    private var reflections: [Reflection]
 
     @State private var reflectionText = ""
     @State private var reflectionToEdit: Reflection?
     @State private var isShowingReflectionEdit = false
-    
+
+    private var values: [Value] {
+        valueViewModel.activeValues
+    }
+
     private var linkedReflections: [Reflection] {
-        reflections.filter { $0.lifeItem?.id == lifeItem.id }
+        reflectionViewModel.reflections.filter { $0.lifeItem?.id == lifeItem.id }
     }
     
     var body: some View {
@@ -172,14 +175,17 @@ struct LifeItemEditView: View {
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") {
-                        do {
-                            try modelContext.save()
+                        viewModel.saveLifeItem(lifeItem)
+
+                        if viewModel.errorMessage == nil {
                             dismiss()
-                        } catch {
-                            print("Failed to save LifeItem: \(error)") // change later
                         }
                     }
                 }
+            }
+            .task {
+                valueViewModel.loadActiveValues()
+                reflectionViewModel.loadReflections()
             }
         }
     }
@@ -199,33 +205,23 @@ struct LifeItemEditView: View {
 
         guard !text.isEmpty else { return }
 
-        let reflection = Reflection(
-            text: text,
-            lifeItem: lifeItem
+        reflectionViewModel.saveReflection(
+            Reflection(text: text, lifeItem: lifeItem)
         )
 
-        modelContext.insert(reflection)
-
-        do {
-            try modelContext.save()
+        if reflectionViewModel.errorMessage == nil {
             reflectionText = ""
-        } catch {
-            print("Failed to save Reflection: \(error)")
         }
     }
 
     private func deleteReflection(_ reflection: Reflection) {
-        modelContext.delete(reflection)
-
-        do {
-            try modelContext.save()
-        } catch {
-            print("Failed to delete Reflection: \(error)")
-        }
+        reflectionViewModel.deleteReflection(reflection)
     }
 }
 
 #Preview {
+    let context = PreviewData.container.mainContext
+
     LifeItemEditView(
         lifeItem:
             LifeItem(
@@ -243,6 +239,16 @@ struct LifeItemEditView: View {
                     )
                 )!,
                 isAchievement: false
-            )
+            ),
+        viewModel: LifeItemViewModel(
+            repository: SwiftDataLifeItemRepository(modelContext: context)
+        ),
+        valueViewModel: ValueViewModel(
+            repository: SwiftDataValueRepository(modelContext: context)
+        ),
+        reflectionViewModel: ReflectionViewModel(
+            repository: SwiftDataReflectionRepository(modelContext: context)
+        )
     )
+    .modelContainer(PreviewData.container)
 }

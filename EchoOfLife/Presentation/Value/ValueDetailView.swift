@@ -12,6 +12,8 @@ struct ValueDetailView: View {
     
     var value: Value
     let lifeItemViewModel: LifeItemViewModel
+    let valueViewModel: ValueViewModel
+    let reflectionViewModel: ReflectionViewModel
     
     let onEdit: () -> Void
     let onDelete: () -> Void
@@ -49,7 +51,9 @@ struct ValueDetailView: View {
                                     NavigationLink {
                                             LifeItemDetailView(
                                                 lifeItem: item,
-                                                viewModel: lifeItemViewModel
+                                                viewModel: lifeItemViewModel,
+                                                valueViewModel: valueViewModel,
+                                                reflectionViewModel: reflectionViewModel
                                             )
                                         } label: {
                                             HStack {
@@ -74,6 +78,7 @@ struct ValueDetailView: View {
                         }
                     }
                 }
+                Spacer()
             }
             .padding()
             .frame(maxWidth: .infinity, alignment: .leading)
