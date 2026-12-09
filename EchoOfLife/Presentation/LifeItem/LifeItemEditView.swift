@@ -12,7 +12,7 @@ struct LifeItemEditView: View {
 
     @Bindable var lifeItem: LifeItem
     let viewModel: LifeItemViewModel
-    let valueViewModel: ValueViewModel
+    let personalValueViewModel: PersonalValueViewModel
     let reflectionViewModel: ReflectionViewModel
 
     @State private var isOccured = false
@@ -22,8 +22,8 @@ struct LifeItemEditView: View {
     @State private var reflectionToEdit: Reflection?
     @State private var isShowingReflectionEdit = false
 
-    private var values: [Value] {
-        valueViewModel.activeValues
+    private var personalValues: [PersonalValue] {
+        personalValueViewModel.activePersonalValues
     }
 
     private var linkedReflections: [Reflection] {
@@ -79,14 +79,14 @@ struct LifeItemEditView: View {
                 
                 Section("Values") {
                     Menu {
-                        ForEach(values, id: \.id) { value in
+                        ForEach(personalValues, id: \.id) { personalValue in
                             Button {
-                                toggleValue(value)
+                                togglePersonalValue(personalValue)
                             } label: {
                                 HStack {
-                                    Text(value.name)
+                                    Text(personalValue.name)
 
-                                    if lifeItem.values.contains(where: { $0.id == value.id }) {
+                                    if lifeItem.personalValues.contains(where: { $0.id == personalValue.id }) {
                                         Image(systemName: "checkmark")
                                     }
                                 }
@@ -101,7 +101,7 @@ struct LifeItemEditView: View {
                         }
                     }
                     
-                    if !lifeItem.values.isEmpty {
+                    if !lifeItem.personalValues.isEmpty {
                         LazyVGrid(
                             columns: [
                                 GridItem(.adaptive(minimum: 80), spacing: 8)
@@ -109,8 +109,8 @@ struct LifeItemEditView: View {
                             alignment: .leading,
                             spacing: 8
                         ) {
-                            ForEach(lifeItem.values, id: \.id) { value in
-                                Text(value.name)
+                            ForEach(lifeItem.personalValues, id: \.id) { personalValue in
+                                Text(personalValue.name)
                                     .padding(.horizontal, 10)
                                     .padding(.vertical, 6)
                                     .background(.secondary.opacity(0.15))
@@ -183,17 +183,17 @@ struct LifeItemEditView: View {
                 }
             }
             .task {
-                valueViewModel.loadActiveValues()
+                personalValueViewModel.loadActivePersonalValues()
                 reflectionViewModel.loadReflections()
             }
         }
     }
     
-    private func toggleValue(_ value: Value) {
-        if let index = lifeItem.values.firstIndex(where: { $0.id == value.id }) {
-            lifeItem.values.remove(at: index)
+    private func togglePersonalValue(_ personalValue: PersonalValue) {
+        if let index = lifeItem.personalValues.firstIndex(where: { $0.id == personalValue.id }) {
+            lifeItem.personalValues.remove(at: index)
         } else {
-            lifeItem.values.append(value)
+            lifeItem.personalValues.append(personalValue)
         }
     }
     
@@ -222,7 +222,7 @@ struct LifeItemEditView: View {
     LifeItemEditView(
         lifeItem: PreviewData.lifeItem,
         viewModel: PreviewData.lifeItemViewModel,
-        valueViewModel: PreviewData.valueViewModel,
+        personalValueViewModel: PreviewData.personalValueViewModel,
         reflectionViewModel: PreviewData.reflectionViewModel
     )
 }

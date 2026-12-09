@@ -12,7 +12,7 @@ import SwiftData
 struct EchoOfLifeApp: App {
     private let persistenceController: PersistenceController
     private let lifeItemRepository: LifeItemRepository
-    private let valueRepository: ValueRepository
+    private let personalValueRepository: PersonalValueRepository
     private let reflectionRepository: ReflectionRepository
 
     init() {
@@ -22,7 +22,7 @@ struct EchoOfLifeApp: App {
         self.lifeItemRepository = SwiftDataLifeItemRepository(
             modelContext: persistenceController.mainContext
         )
-        self.valueRepository = SwiftDataValueRepository(
+        self.personalValueRepository = SwiftDataPersonalValueRepository(
             modelContext: persistenceController.mainContext
         )
         self.reflectionRepository = SwiftDataReflectionRepository(
@@ -35,7 +35,7 @@ struct EchoOfLifeApp: App {
             ContentView(
                 lifeItemRepository: lifeItemRepository,
                 reflectionRepository: reflectionRepository,
-                valueRepository: valueRepository
+                personalValueRepository: personalValueRepository
             )
         }
         .modelContainer(persistenceController.container)

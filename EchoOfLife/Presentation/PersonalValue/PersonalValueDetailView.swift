@@ -1,5 +1,5 @@
 //
-//  ValueDetailView.swift
+//  PersonalValueDetailView.swift
 //  EchoOfLife
 //
 //  Created by Kateryna Pavlova on 03/10/2026.
@@ -7,12 +7,12 @@
 
 import SwiftUI
 
-struct ValueDetailView: View {
+struct PersonalValueDetailView: View {
     @Environment(\.dismiss) private var dismiss
     
-    var value: Value
+    var personalValue: PersonalValue
     let lifeItemViewModel: LifeItemViewModel
-    let valueViewModel: ValueViewModel
+    let personalValueViewModel: PersonalValueViewModel
     let reflectionViewModel: ReflectionViewModel
     
     let onEdit: () -> Void
@@ -21,7 +21,7 @@ struct ValueDetailView: View {
     var body: some View {
         NavigationStack {
             VStack(alignment: .leading, spacing: 16) {
-                if let details = value.details, details != "" {
+                if let details = personalValue.details, details != "" {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Details")
                             .font(.headline)
@@ -31,7 +31,7 @@ struct ValueDetailView: View {
                             .foregroundStyle(.secondary)
                     }
                 }
-                if let archivedAt = value.archivedAt {
+                if let archivedAt = personalValue.archivedAt {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Archived at")
                             .font(.headline)
@@ -41,18 +41,18 @@ struct ValueDetailView: View {
                             .foregroundStyle(.secondary)
                     }
                 }
-                if !value.lifeItems.isEmpty {
+                if !personalValue.lifeItems.isEmpty {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Life Items")
                             .font(.headline)
                         ScrollView {
                             VStack(alignment: .leading, spacing: 8) {
-                                ForEach(value.lifeItems, id: \.id) { item in
+                                ForEach(personalValue.lifeItems, id: \.id) { item in
                                     NavigationLink {
                                             LifeItemDetailView(
                                                 lifeItem: item,
                                                 viewModel: lifeItemViewModel,
-                                                valueViewModel: valueViewModel,
+                                                personalValueViewModel: personalValueViewModel,
                                                 reflectionViewModel: reflectionViewModel
                                             )
                                         } label: {
@@ -82,7 +82,7 @@ struct ValueDetailView: View {
             }
             .padding()
             .frame(maxWidth: .infinity, alignment: .leading)
-            .navigationTitle(value.name)
+            .navigationTitle(personalValue.name)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
@@ -107,10 +107,10 @@ struct ValueDetailView: View {
 }
 
 #Preview {
-    ValueDetailView(
-        value: PreviewData.value,
+    PersonalValueDetailView(
+        personalValue: PreviewData.personalValue,
         lifeItemViewModel: PreviewData.lifeItemViewModel,
-        valueViewModel: PreviewData.valueViewModel,
+        personalValueViewModel: PreviewData.personalValueViewModel,
         reflectionViewModel: PreviewData.reflectionViewModel,
         onEdit: {},
         onDelete: {}

@@ -23,13 +23,13 @@ final class SwiftDataLifeItemRepository: LifeItemRepository {
         return try modelContext.fetch(descriptor)
     }
     
-    func save(_ item: LifeItem) throws {
-        modelContext.insert(item)
+    func save(_ lifeItem: LifeItem) throws {
+        modelContext.insert(lifeItem)
         try modelContext.save()
     }
     
-    func delete(_ item: LifeItem) throws {
-        modelContext.delete(item)
+    func delete(_ lifeItem: LifeItem) throws {
+        modelContext.delete(lifeItem)
         try modelContext.save()
     }
 }

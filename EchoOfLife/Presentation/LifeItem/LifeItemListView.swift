@@ -9,7 +9,7 @@ import SwiftUI
 
 struct LifeItemListView: View {
     let viewModel: LifeItemViewModel
-    let valueViewModel: ValueViewModel
+    let personalValueViewModel: PersonalValueViewModel
     let reflectionViewModel: ReflectionViewModel
     
     @State var showCreate = false
@@ -17,7 +17,7 @@ struct LifeItemListView: View {
     @State private var selectedType: LifeItemType?
     
     var lifeItems: [LifeItem] {
-        viewModel.items
+        viewModel.lifeItems
     }
     
     // okay for small dataset
@@ -31,9 +31,9 @@ struct LifeItemListView: View {
         }
     }
     
-    init(viewModel: LifeItemViewModel, valueViewModel: ValueViewModel, reflectionViewModel: ReflectionViewModel) {
+    init(viewModel: LifeItemViewModel, personalValueViewModel: PersonalValueViewModel, reflectionViewModel: ReflectionViewModel) {
         self.viewModel = viewModel
-        self.valueViewModel = valueViewModel
+        self.personalValueViewModel = personalValueViewModel
         self.reflectionViewModel = reflectionViewModel
     }
     
@@ -45,7 +45,7 @@ struct LifeItemListView: View {
                         LifeItemDetailView(
                             lifeItem: lifeItem,
                             viewModel: viewModel,
-                            valueViewModel: valueViewModel,
+                            personalValueViewModel: personalValueViewModel,
                             reflectionViewModel: reflectionViewModel
                         )
                     } label: {
@@ -116,7 +116,7 @@ struct LifeItemListView: View {
         }
         .sheet(isPresented: $showCreate) {
             LifeItemCreateView(
-                valueViewModel: valueViewModel,
+                personalValueViewModel: personalValueViewModel,
                 reflectionViewModel: reflectionViewModel
             ) { item in
                 viewModel.saveLifeItem(item)
@@ -126,7 +126,7 @@ struct LifeItemListView: View {
             LifeItemEditView(
                 lifeItem: item,
                 viewModel: viewModel,
-                valueViewModel: valueViewModel,
+                personalValueViewModel: personalValueViewModel,
                 reflectionViewModel: reflectionViewModel
             )
         }
@@ -157,7 +157,7 @@ struct LifeItemListView: View {
 #Preview {
     LifeItemListView(
         viewModel: PreviewData.lifeItemViewModel,
-        valueViewModel: PreviewData.valueViewModel,
+        personalValueViewModel: PreviewData.personalValueViewModel,
         reflectionViewModel: PreviewData.reflectionViewModel
     )
 }

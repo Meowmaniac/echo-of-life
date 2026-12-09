@@ -25,7 +25,7 @@ final class LifeItem {
     @Relationship(inverse: \LifeItem.parentItem)
     var childItems: [LifeItem]
     @Relationship
-    var values: [Value]
+    var personalValues: [PersonalValue]
     @Relationship(deleteRule: .cascade, inverse: \Reflection.lifeItem)
     var reflections: [Reflection]
     
@@ -38,7 +38,7 @@ final class LifeItem {
         createdAt: Date = .now,
         occurredAt: Date? = nil,
         isAchievement: Bool = false,
-        values: [Value] = [],
+        personalValues: [PersonalValue] = [],
         parentItem: LifeItem? = nil,
         childItems: [LifeItem] = [],
         reflections: [Reflection] = []
@@ -50,7 +50,7 @@ final class LifeItem {
         self.createdAt = createdAt
         self.occurredAt = occurredAt
         self.isAchievement = isAchievement
-        self.values = values
+        self.personalValues = personalValues
         self.parentItem = parentItem
         self.childItems = childItems
         self.reflections = reflections

@@ -10,7 +10,7 @@ import Foundation
 @Observable
 final class LifeItemViewModel {
     private let repository: LifeItemRepository
-    var items: [LifeItem] = []
+    var lifeItems: [LifeItem] = []
     var errorMessage: String?
     
     init(repository: LifeItemRepository) {
@@ -20,37 +20,37 @@ final class LifeItemViewModel {
     func loadLifeItems() {
         do {
             errorMessage = nil
-            items = try repository.fetchAll()
+            lifeItems = try repository.fetchAll()
         } catch {
             errorMessage = error.localizedDescription
         }
     }
     
-    func saveLifeItem(_ item: LifeItem) {
+    func saveLifeItem(_ lifeItem: LifeItem) {
         do {
             errorMessage = nil
-            try repository.save(item)
+            try repository.save(lifeItem)
             loadLifeItems()
         } catch {
             errorMessage = error.localizedDescription
         }
     }
     
-    func deleteLifeItem(_ item: LifeItem) {
+    func deleteLifeItem(_ lifeItem: LifeItem) {
         do {
             errorMessage = nil
-            try repository.delete(item)
+            try repository.delete(lifeItem)
             loadLifeItems()
         } catch {
             errorMessage = error.localizedDescription
         }
     }
     
-    func toggleAchievement(for item: LifeItem) {
+    func toggleAchievement(for lifeItem: LifeItem) {
         do {
             errorMessage = nil
-            item.isAchievement.toggle()
-            try repository.save(item)
+            lifeItem.isAchievement.toggle()
+            try repository.save(lifeItem)
         } catch {
             errorMessage = error.localizedDescription
         }

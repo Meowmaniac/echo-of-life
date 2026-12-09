@@ -9,6 +9,6 @@ import Foundation
 
 protocol LifeItemRepository {
     func fetchAll() throws -> [LifeItem]
-    func save(_ item: LifeItem) throws
-    func delete(_ item: LifeItem) throws
+    func save(_ lifeItem: LifeItem) throws
+    func delete(_ lifeItem: LifeItem) throws
 }

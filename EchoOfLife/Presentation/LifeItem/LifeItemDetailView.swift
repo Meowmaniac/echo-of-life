@@ -11,7 +11,7 @@ struct LifeItemDetailView: View {
     @Environment(\.dismiss) private var dismiss
     let lifeItem: LifeItem
     let viewModel: LifeItemViewModel
-    let valueViewModel: ValueViewModel
+    let personalValueViewModel: PersonalValueViewModel
     let reflectionViewModel: ReflectionViewModel
     
     @State private var isShowingEdit = false
@@ -70,12 +70,12 @@ struct LifeItemDetailView: View {
                     }
                 }
                 VStack(alignment: .leading, spacing: 12) {
-                    if !lifeItem.values.isEmpty {
+                    if !lifeItem.personalValues.isEmpty {
                         Text("Values")
                             .font(.headline)
                         
-                        ForEach(lifeItem.values, id: \.id) { value in
-                            Text(value.name)
+                        ForEach(lifeItem.personalValues, id: \.id) { personalValue in
+                            Text(personalValue.name)
                                 .padding(.horizontal, 10)
                                 .padding(.vertical, 6)
                                 .background(.secondary.opacity(0.15))
@@ -149,7 +149,7 @@ struct LifeItemDetailView: View {
                 LifeItemEditView(
                     lifeItem: lifeItem,
                     viewModel: viewModel,
-                    valueViewModel: valueViewModel,
+                    personalValueViewModel: personalValueViewModel,
                     reflectionViewModel: reflectionViewModel
                 )
             }
@@ -181,7 +181,7 @@ struct LifeItemDetailView: View {
         LifeItemDetailView(
             lifeItem: PreviewData.lifeItem,
             viewModel: PreviewData.lifeItemViewModel,
-            valueViewModel: PreviewData.valueViewModel,
+            personalValueViewModel: PreviewData.personalValueViewModel,
             reflectionViewModel: PreviewData.reflectionViewModel
         )
     }

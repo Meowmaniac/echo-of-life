@@ -23,13 +23,13 @@ final class SwiftDataReflectionRepository: ReflectionRepository {
         return try modelContext.fetch(descriptor)
     }
     
-    func save(_ item: Reflection) throws {
-        modelContext.insert(item)
+    func save(_ reflection: Reflection) throws {
+        modelContext.insert(reflection)
         try modelContext.save()
     }
     
-    func delete(_ item: Reflection) throws {
-        modelContext.delete(item)
+    func delete(_ reflection: Reflection) throws {
+        modelContext.delete(reflection)
         try modelContext.save()
     }
 }

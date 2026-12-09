@@ -1,5 +1,5 @@
 //
-//  ValueCreateView.swift
+//  PersonalValueCreateView.swift
 //  EchoOfLife
 //
 //  Created by Kateryna Pavlova on 02/10/2026.
@@ -7,13 +7,13 @@
 
 import SwiftUI
 
-struct ValueCreateView: View {
+struct PersonalValueCreateView: View {
     @Environment(\.dismiss) private var dismiss
     
     @State private var name: String = ""
     @State private var details: String = ""
     
-    let onSave: (Value) -> Void
+    let onSave: (PersonalValue) -> Void
     
     var body: some View {
         NavigationStack {
@@ -32,8 +32,8 @@ struct ValueCreateView: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save") {
-                        let value = Value(name: name, details: details)
-                        onSave(value)
+                        let personalValue = PersonalValue(name: name, details: details)
+                        onSave(personalValue)
                         dismiss()
                     }
                 }
@@ -43,5 +43,5 @@ struct ValueCreateView: View {
 }
 
 #Preview {
-    ValueCreateView(onSave: { _ in })
+    PersonalValueCreateView(onSave: { _ in })
 }

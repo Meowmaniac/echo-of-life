@@ -1,5 +1,5 @@
 //
-//  LifeItemType+Localization.swift
+//  LifeItemTypeLocalization.swift
 //  EchoOfLife
 //
 //  Created by Kateryna Pavlova on 06/12/2026.

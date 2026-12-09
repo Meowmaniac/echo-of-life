@@ -21,7 +21,7 @@ enum PreviewData {
     static let lifeItemRepository: LifeItemRepository = SwiftDataLifeItemRepository(
         modelContext: container.mainContext
     )
-    static let valueRepository: ValueRepository = SwiftDataValueRepository(
+    static let personalValueRepository: PersonalValueRepository = SwiftDataPersonalValueRepository(
         modelContext: container.mainContext
     )
     static let reflectionRepository: ReflectionRepository = SwiftDataReflectionRepository(
@@ -31,25 +31,25 @@ enum PreviewData {
     // MARK: - ViewModels
 
     static let lifeItemViewModel = LifeItemViewModel(repository: lifeItemRepository)
-    static let valueViewModel = ValueViewModel(repository: valueRepository)
+    static let personalValueViewModel = PersonalValueViewModel(repository: personalValueRepository)
     static let reflectionViewModel = ReflectionViewModel(repository: reflectionRepository)
 
     // MARK: - Sample models
     // Views that show one object (detail and edit screens) take it as a parameter,
     // so their previews need a single sample. List views load everything through the ViewModels.
 
-    /// A dream with values and linked reflections.
+    /// A dream with personal values and linked reflections.
     /// For `LifeItemDetailView` and `LifeItemEditView`.
     static var lifeItem: LifeItem { sampleDatabase.lifeItem }
-    /// An active value linked to life items.
-    /// For `ValueDetailView` and `ValueEditView`.
-    static var value: Value { sampleDatabase.value }
+    /// An active personal value linked to life items.
+    /// For `PersonalValueDetailView` and `PersonalValueEditView`.
+    static var personalValue: PersonalValue { sampleDatabase.personalValue }
     /// A reflection linked to `lifeItem`.
     /// For `ReflectionDetailView` and `ReflectionEditView`.
     static var reflection: Reflection { sampleDatabase.reflection }
-    /// All sample values, including an archived one.
-    /// For `ValueSelectView`, which takes its values as a parameter.
-    static var values: [Value] { sampleDatabase.values }
+    /// All sample personal values, including an archived one.
+    /// For `PersonalValueSelectView`, which takes its personal values as a parameter.
+    static var personalValues: [PersonalValue] { sampleDatabase.personalValues }
 
     // MARK: - Setup
 
@@ -63,26 +63,26 @@ enum PreviewData {
         // The same instances that are inserted into `container`, set at the end of `init`,
         // so previews show their relationships and edits go through the real context.
         let lifeItem: LifeItem
-        let value: Value
+        let personalValue: PersonalValue
         let reflection: Reflection
-        let values: [Value]
+        let personalValues: [PersonalValue]
 
         init() {
             do {
                 container = try ModelContainer(
-                    for: LifeItem.self, Value.self, Reflection.self,
+                    for: LifeItem.self, PersonalValue.self, Reflection.self,
                     configurations: ModelConfiguration(isStoredInMemoryOnly: true)
                 )
                 let context = container.mainContext
 
-                // Values
-                let curiosity = Value(name: "Curiosity", details: "Keep learning and exploring new things.")
-                let health = Value(name: "Health", details: "Move every day, sleep well.")
-                let freedom = Value(name: "Freedom")
-                let family = Value(name: "Family")
-                let career = Value(name: "Career growth", archivedAt: Self.date(2026, 10, 1))
-                let values = [curiosity, health, freedom, family, career]
-                values.forEach { context.insert($0) }
+                // Personal values
+                let curiosity = PersonalValue(name: "Curiosity", details: "Keep learning and exploring new things.")
+                let health = PersonalValue(name: "Health", details: "Move every day, sleep well.")
+                let freedom = PersonalValue(name: "Freedom")
+                let family = PersonalValue(name: "Family")
+                let career = PersonalValue(name: "Career growth", archivedAt: Self.date(2026, 10, 1))
+                let personalValues = [curiosity, health, freedom, family, career]
+                personalValues.forEach { context.insert($0) }
 
                 // Life items: insert first, then link relationships.
                 let japan = LifeItem(
@@ -111,11 +111,11 @@ enum PreviewData {
                 )
                 [japan, japanese, halfMarathon, surfing].forEach { context.insert($0) }
 
-                japan.values = [curiosity, freedom]
-                japanese.values = [curiosity]
+                japan.personalValues = [curiosity, freedom]
+                japanese.personalValues = [curiosity]
                 japanese.parentItem = japan
-                halfMarathon.values = [health]
-                surfing.values = [health, freedom]
+                halfMarathon.personalValues = [health]
+                surfing.personalValues = [health, freedom]
 
                 // Reflections
                 let japanReflection = Reflection(
@@ -144,9 +144,9 @@ enum PreviewData {
                 try context.save()
 
                 lifeItem = japan
-                value = curiosity
+                personalValue = curiosity
                 reflection = japanReflection
-                self.values = values
+                self.personalValues = personalValues
             } catch {
                 fatalError("Failed to create preview container: \(error)")
             }

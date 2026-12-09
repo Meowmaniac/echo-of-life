@@ -19,7 +19,7 @@ final class PersistenceController {
         do {
             container = try ModelContainer(
                 for: LifeItem.self,
-                Value.self,
+                PersonalValue.self,
                 Reflection.self
             )
         } catch {

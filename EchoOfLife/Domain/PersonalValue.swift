@@ -1,5 +1,5 @@
 //
-//  Value.swift
+//  PersonalValue.swift
 //  EchoOfLife
 //
 //  Created by Kateryna Pavlova on 28/09/2026.
@@ -9,7 +9,7 @@ import Foundation
 import SwiftData
 
 @Model
-final class Value {
+final class PersonalValue {
     var id: UUID
     var name: String
     var details: String?
@@ -17,7 +17,7 @@ final class Value {
     var createdAt: Date
     var archivedAt: Date?
     
-    @Relationship(inverse: \LifeItem.values)
+    @Relationship(inverse: \LifeItem.personalValues)
     var lifeItems: [LifeItem]
     
     init(

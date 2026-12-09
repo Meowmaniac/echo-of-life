@@ -11,7 +11,7 @@ The idea is to create a personal map of life that makes it possible to look back
 * Experiences
 * Challenges
 * Achievements
-* Values
+* Personal Values
 * Reflections
 
 Life items can be connected to each other and associated with personal values. Any meaningful moment can also be marked as an achievement.

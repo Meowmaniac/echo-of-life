@@ -10,11 +10,11 @@ import SwiftUI
 struct LifeItemCreateView: View {
     @Environment(\.dismiss) private var dismiss
 
-    let valueViewModel: ValueViewModel
+    let personalValueViewModel: PersonalValueViewModel
     let reflectionViewModel: ReflectionViewModel
 
-    private var values: [Value] {
-        valueViewModel.activeValues
+    private var personalValues: [PersonalValue] {
+        personalValueViewModel.activePersonalValues
     }
 
     @State private var title = ""
@@ -23,7 +23,7 @@ struct LifeItemCreateView: View {
     @State private var isAchievement = false
     @State private var isOccured = false
     @State private var dateOccurred = Date()
-    @State private var selectedValues: [Value] = []
+    @State private var selectedPersonalValues: [PersonalValue] = []
     @State private var reflectionText = ""
 
     let onSave: (LifeItem) -> Void
@@ -63,14 +63,14 @@ struct LifeItemCreateView: View {
                 }
                 Section("Values") {
                     Menu {
-                        ForEach(values, id: \.id) { value in
+                        ForEach(personalValues, id: \.id) { personalValue in
                             Button {
-                                toggleValue(value)
+                                togglePersonalValue(personalValue)
                             } label: {
                                 HStack {
-                                    Text(value.name)
+                                    Text(personalValue.name)
 
-                                    if selectedValues.contains(where: { $0.id == value.id }) {
+                                    if selectedPersonalValues.contains(where: { $0.id == personalValue.id }) {
                                         Image(systemName: "checkmark")
                                     }
                                 }
@@ -85,7 +85,7 @@ struct LifeItemCreateView: View {
                         }
                     }
                     
-                    if !selectedValues.isEmpty {
+                    if !selectedPersonalValues.isEmpty {
                         LazyVGrid(
                             columns: [
                                 GridItem(.adaptive(minimum: 80), spacing: 8)
@@ -93,8 +93,8 @@ struct LifeItemCreateView: View {
                             alignment: .leading,
                             spacing: 8
                         ) {
-                            ForEach(selectedValues, id: \.id) { value in
-                                Text(value.name)
+                            ForEach(selectedPersonalValues, id: \.id) { personalValue in
+                                Text(personalValue.name)
                                     .padding(.horizontal, 10)
                                     .padding(.vertical, 6)
                                     .background(.secondary.opacity(0.15))
@@ -128,7 +128,7 @@ struct LifeItemCreateView: View {
                             details: details.isEmpty ? nil : details,
                             occurredAt: isOccured ? dateOccurred : nil,
                             isAchievement: isAchievement,
-                            values: selectedValues
+                            personalValues: selectedPersonalValues
                         )
 
                         onSave(item)
@@ -146,23 +146,23 @@ struct LifeItemCreateView: View {
                 }
             }
             .task {
-                valueViewModel.loadActiveValues()
+                personalValueViewModel.loadActivePersonalValues()
             }
         }
     }
     
-    private func toggleValue(_ value: Value) {
-        if let index = selectedValues.firstIndex(where: { $0.id == value.id }) {
-            selectedValues.remove(at: index)
+    private func togglePersonalValue(_ personalValue: PersonalValue) {
+        if let index = selectedPersonalValues.firstIndex(where: { $0.id == personalValue.id }) {
+            selectedPersonalValues.remove(at: index)
         } else {
-            selectedValues.append(value)
+            selectedPersonalValues.append(personalValue)
         }
     }
 }
 
 #Preview {
     LifeItemCreateView(
-        valueViewModel: PreviewData.valueViewModel,
+        personalValueViewModel: PreviewData.personalValueViewModel,
         reflectionViewModel: PreviewData.reflectionViewModel,
         onSave: { _ in }
     )
