@@ -56,7 +56,7 @@ struct LifeItemDetailView: View {
                     }
                     if let occurredAt = lifeItem.occurredAt {
                         HStack {
-                            Label("Occured", systemImage: "checkmark.circle")
+                            Label("Occurred", systemImage: "checkmark.circle")
                             
                             Spacer()
                             

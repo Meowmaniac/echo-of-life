@@ -15,9 +15,6 @@ struct LifeItemEditView: View {
     let personalValueViewModel: PersonalValueViewModel
     let reflectionViewModel: ReflectionViewModel
 
-    @State private var isOccured = false
-    @State private var dateOccurred = Date()
-
     @State private var reflectionText = ""
     @State private var reflectionToEdit: Reflection?
     @State private var isShowingReflectionEdit = false
@@ -64,8 +61,11 @@ struct LifeItemEditView: View {
                         "Achievement",
                         isOn: $lifeItem.isAchievement
                     )
-                    Toggle("Occured", isOn: $isOccured)
-                    if isOccured {
+                    Toggle("Occurred", isOn: Binding(
+                        get: { lifeItem.occurredAt != nil },
+                        set: { lifeItem.occurredAt = $0 ? (lifeItem.occurredAt ?? Date()) : nil }
+                    ))
+                    if lifeItem.occurredAt != nil {
                         DatePicker(
                             "Date",
                             selection: Binding(

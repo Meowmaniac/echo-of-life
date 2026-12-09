@@ -21,7 +21,7 @@ struct LifeItemCreateView: View {
     @State private var details = ""
     @State private var type: LifeItemType = .experience
     @State private var isAchievement = false
-    @State private var isOccured = false
+    @State private var isOccurred = false
     @State private var dateOccurred = Date()
     @State private var selectedPersonalValues: [PersonalValue] = []
     @State private var reflectionText = ""
@@ -54,8 +54,8 @@ struct LifeItemCreateView: View {
                     }
 
                     Toggle("Achievement", isOn: $isAchievement)
-                    Toggle("Occured", isOn: $isOccured)
-                    if isOccured {
+                    Toggle("Occurred", isOn: $isOccurred)
+                    if isOccurred {
                         DatePicker("Date", selection: $dateOccurred, displayedComponents: .date)
                     }
                     
@@ -126,7 +126,7 @@ struct LifeItemCreateView: View {
                             type: type,
                             title: title,
                             details: details.isEmpty ? nil : details,
-                            occurredAt: isOccured ? dateOccurred : nil,
+                            occurredAt: isOccurred ? dateOccurred : nil,
                             isAchievement: isAchievement,
                             personalValues: selectedPersonalValues
                         )
