@@ -8,19 +8,11 @@
 import SwiftUI
 
 struct ContentView: View {
-    let lifeItemRepository: LifeItemRepository
-    let reflectionRepository: ReflectionRepository
-    let valueRepository: ValueRepository
-    
     @State private var lifeItemViewModel: LifeItemViewModel
     @State private var reflectionViewModel: ReflectionViewModel
     @State private var valueViewModel: ValueViewModel
 
     init(lifeItemRepository: LifeItemRepository, reflectionRepository: ReflectionRepository, valueRepository: ValueRepository) {
-        self.lifeItemRepository = lifeItemRepository
-        self.reflectionRepository = reflectionRepository
-        self.valueRepository = valueRepository
-        
         _lifeItemViewModel = State(
             initialValue: LifeItemViewModel(repository: lifeItemRepository)
         )
