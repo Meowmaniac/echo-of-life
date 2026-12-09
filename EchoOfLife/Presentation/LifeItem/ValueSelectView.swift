@@ -41,6 +41,13 @@ struct ValueSelectView: View {
     }
 }
 
-//#Preview {
-//    ValueSelectView()
-//}
+#Preview {
+    @Previewable @State var selectedValues: [Value] = [PreviewData.value]
+
+    NavigationStack {
+        ValueSelectView(
+            values: PreviewData.values,
+            selectedValues: $selectedValues
+        )
+    }
+}

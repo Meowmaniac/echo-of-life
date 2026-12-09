@@ -159,3 +159,11 @@ struct LifeItemCreateView: View {
         }
     }
 }
+
+#Preview {
+    LifeItemCreateView(
+        valueViewModel: PreviewData.valueViewModel,
+        reflectionViewModel: PreviewData.reflectionViewModel,
+        onSave: { _ in }
+    )
+}

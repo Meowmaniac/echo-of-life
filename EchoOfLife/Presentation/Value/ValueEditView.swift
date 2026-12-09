@@ -8,7 +8,6 @@
 import SwiftUI
 
 struct ValueEditView: View {
-//    @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
     @Bindable var value: Value
     
@@ -71,6 +70,9 @@ struct ValueEditView: View {
     }
 }
 
-//#Preview {
-//    ValueEditView()
-//}
+#Preview {
+    ValueEditView(
+        value: PreviewData.value,
+        viewModel: PreviewData.valueViewModel
+    )
+}

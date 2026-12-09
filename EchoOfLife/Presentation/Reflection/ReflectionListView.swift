@@ -8,8 +8,6 @@
 import SwiftUI
 
 struct ReflectionListView: View {
-//    @Environment(\.modelContext) private var modelContext
-//    @Query(sort: \Reflection.createdAt, order: .reverse) var reflections: [Reflection]
     let viewModel: ReflectionViewModel
     
     @State private var showCreate: Bool = false
@@ -84,6 +82,6 @@ struct ReflectionListView: View {
     }
 }
 
-//#Preview {
-//    ReflectionListView()
-//}
+#Preview {
+    ReflectionListView(viewModel: PreviewData.reflectionViewModel)
+}

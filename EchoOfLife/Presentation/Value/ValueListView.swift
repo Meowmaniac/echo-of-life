@@ -96,6 +96,10 @@ struct ValueListView: View {
     }
 }
 
-//#Preview {
-//    ValueListView()
-//}
+#Preview {
+    ValueListView(
+        viewModel: PreviewData.valueViewModel,
+        lifeItemViewModel: PreviewData.lifeItemViewModel,
+        reflectionViewModel: PreviewData.reflectionViewModel
+    )
+}

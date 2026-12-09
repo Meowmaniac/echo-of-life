@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import SwiftData
 
 struct LifeItemEditView: View {
     @Environment(\.dismiss) private var dismiss
@@ -220,35 +219,10 @@ struct LifeItemEditView: View {
 }
 
 #Preview {
-    let context = PreviewData.container.mainContext
-
     LifeItemEditView(
-        lifeItem:
-            LifeItem(
-                id: UUID(),
-                type: .dream,
-                title: "Travel to Japan",
-                details: "Onsen, ramen, hentai, drift cars. Get IDP license in Ukraine. Visit Akihabara. Cherry blossom season. Trip to Kyoto. Sailor Moon museum. sumimasen, arigatou gozaimasu, doko desu ka, ikura desu ka",
-                createdAt: Calendar.current.date(
-                    from: DateComponents(
-                        year: 2026,
-                        month: 9,
-                        day: 29,
-                        hour: 14,
-                        minute: 30
-                    )
-                )!,
-                isAchievement: false
-            ),
-        viewModel: LifeItemViewModel(
-            repository: SwiftDataLifeItemRepository(modelContext: context)
-        ),
-        valueViewModel: ValueViewModel(
-            repository: SwiftDataValueRepository(modelContext: context)
-        ),
-        reflectionViewModel: ReflectionViewModel(
-            repository: SwiftDataReflectionRepository(modelContext: context)
-        )
+        lifeItem: PreviewData.lifeItem,
+        viewModel: PreviewData.lifeItemViewModel,
+        valueViewModel: PreviewData.valueViewModel,
+        reflectionViewModel: PreviewData.reflectionViewModel
     )
-    .modelContainer(PreviewData.container)
 }

@@ -9,7 +9,6 @@ import SwiftUI
 
 struct LifeItemDetailView: View {
     @Environment(\.dismiss) private var dismiss
-//    @Environment(\.modelContext) private var modelContext
     let lifeItem: LifeItem
     let viewModel: LifeItemViewModel
     let valueViewModel: ValueViewModel
@@ -18,7 +17,6 @@ struct LifeItemDetailView: View {
     @State private var isShowingEdit = false
     @State private var isShowingDeleteConfirmation = false
     
-//    @Query(sort: \Reflection.createdAt, order: .reverse) private var reflections: [Reflection]
     @State private var reflectionToEdit: Reflection?
     
     private var linkedReflections: [Reflection] {
@@ -178,26 +176,13 @@ struct LifeItemDetailView: View {
     }
 }
 
-//#Preview {
-//    LifeItemDetailView(
-//        lifeItem:
-//            LifeItem(
-//                id: UUID(),
-//                type: .dream,
-//                title: "Travel to Japan",
-//                details: "Onsen, ramen, hentai, drift cars. Get IDP license in Ukraine. Visit Akihabara. Cherry blossom season. Trip to Kyoto. Sailor Moon museum. sumimasen, arigatou gozaimasu, doko desu ka, ikura desu ka",
-//                createdAt: Calendar.current.date(
-//                    from: DateComponents(
-//                        year: 2026,
-//                        month: 9,
-//                        day: 29,
-//                        hour: 14,
-//                        minute: 30
-//                    )
-//                )!,
-//                isAchievement: false
-//            ),
-//        onEdit: {},
-//        onDelete: {}
-//    )
-//}
+#Preview {
+    NavigationStack {
+        LifeItemDetailView(
+            lifeItem: PreviewData.lifeItem,
+            viewModel: PreviewData.lifeItemViewModel,
+            valueViewModel: PreviewData.valueViewModel,
+            reflectionViewModel: PreviewData.reflectionViewModel
+        )
+    }
+}

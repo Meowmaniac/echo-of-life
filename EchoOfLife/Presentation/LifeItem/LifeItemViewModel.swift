@@ -46,19 +46,6 @@ final class LifeItemViewModel {
         }
     }
     
-//    @discardableResult
-//    func deleteLifeItem(_ item: LifeItem) -> Bool {
-//        do {
-//            errorMessage = nil
-//            try repository.delete(item)
-//            loadLifeItems()
-//            return errorMessage == nil
-//        } catch {
-//            errorMessage = error.localizedDescription
-//            return false
-//        }
-//    }
-    
     func toggleAchievement(for item: LifeItem) {
         do {
             errorMessage = nil

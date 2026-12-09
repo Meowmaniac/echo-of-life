@@ -9,7 +9,6 @@ import SwiftUI
 
 struct ReflectionEditView: View {
     @Environment(\.dismiss) private var dismiss
-//    @Environment(\.modelContext) private var modelContext
     let viewModel: ReflectionViewModel
     
     @Bindable var reflection: Reflection
@@ -71,6 +70,9 @@ struct ReflectionEditView: View {
     }
 }
 
-//#Preview {
-//    ReflectionEditView()
-//}
+#Preview {
+    ReflectionEditView(
+        viewModel: PreviewData.reflectionViewModel,
+        reflection: PreviewData.reflection
+    )
+}

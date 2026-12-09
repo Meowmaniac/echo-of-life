@@ -42,6 +42,6 @@ struct ValueCreateView: View {
     }
 }
 
-//#Preview {
-//    ValueCreateView()
-//}
+#Preview {
+    ValueCreateView(onSave: { _ in })
+}

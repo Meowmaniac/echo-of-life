@@ -154,11 +154,10 @@ struct LifeItemListView: View {
     }
 }
 
-//#Preview {
-//    LifeItemListView(
-//        repository: SwiftDataLifeItemRepository(
-//            modelContext: PreviewData.container.mainContext
-//        )
-//    )
-//    .modelContainer(PreviewData.container)
-//}
+#Preview {
+    LifeItemListView(
+        viewModel: PreviewData.lifeItemViewModel,
+        valueViewModel: PreviewData.valueViewModel,
+        reflectionViewModel: PreviewData.reflectionViewModel
+    )
+}

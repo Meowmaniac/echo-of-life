@@ -63,6 +63,6 @@ struct ReflectionCreateView: View {
     }
 }
 
-//#Preview {
-//    ReflectionCreateView()
-//}
+#Preview {
+    ReflectionCreateView(onSave: { _ in })
+}

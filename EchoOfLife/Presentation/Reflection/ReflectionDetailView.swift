@@ -110,6 +110,10 @@ struct ReflectionDetailView: View {
     }
 }
 
-//#Preview {
-//    ReflectionDetailView()
-//}
+#Preview {
+    ReflectionDetailView(
+        reflection: PreviewData.reflection,
+        onEdit: {},
+        onDelete: {}
+    )
+}

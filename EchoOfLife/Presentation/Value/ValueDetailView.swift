@@ -106,6 +106,13 @@ struct ValueDetailView: View {
     }
 }
 
-//#Preview {
-//    ValueDetailView()
-//}
+#Preview {
+    ValueDetailView(
+        value: PreviewData.value,
+        lifeItemViewModel: PreviewData.lifeItemViewModel,
+        valueViewModel: PreviewData.valueViewModel,
+        reflectionViewModel: PreviewData.reflectionViewModel,
+        onEdit: {},
+        onDelete: {}
+    )
+}

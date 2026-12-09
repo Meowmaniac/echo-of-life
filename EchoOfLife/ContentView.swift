@@ -50,7 +50,10 @@ struct ContentView: View {
     }
 }
 
-//#Preview {
-//    ContentView()
-//        .modelContainer()
-//}
+#Preview {
+    ContentView(
+        lifeItemRepository: PreviewData.lifeItemRepository,
+        reflectionRepository: PreviewData.reflectionRepository,
+        valueRepository: PreviewData.valueRepository
+    )
+}
