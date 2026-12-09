@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import SwiftData
 
 struct ReflectionDetailView: View {
     @Environment(\.dismiss) private var dismiss

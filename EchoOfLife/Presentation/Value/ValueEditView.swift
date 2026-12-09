@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import SwiftData
 
 struct ValueEditView: View {
 //    @Environment(\.modelContext) private var modelContext

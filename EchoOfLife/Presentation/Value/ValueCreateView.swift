@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import SwiftData
 
 struct ValueCreateView: View {
     @Environment(\.dismiss) private var dismiss

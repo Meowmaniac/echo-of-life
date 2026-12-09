@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import SwiftData
 
 struct LifeItemListView: View {
     let viewModel: LifeItemViewModel
