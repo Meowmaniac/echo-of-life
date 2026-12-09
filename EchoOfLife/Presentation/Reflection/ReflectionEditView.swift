@@ -32,7 +32,7 @@ struct ReflectionEditView: View {
         NavigationStack {
             Form {
                 Section("Reflection") {
-                    TextField("", text: $reflection.text)
+                    TextField("", text: $text)
                 }
                 Toggle("Select period", isOn: $isPeriod)
                 if isPeriod {

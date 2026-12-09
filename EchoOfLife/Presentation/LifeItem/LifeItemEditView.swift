@@ -16,8 +16,6 @@ struct LifeItemEditView: View {
     let reflectionViewModel: ReflectionViewModel
 
     @State private var reflectionText = ""
-    @State private var reflectionToEdit: Reflection?
-    @State private var isShowingReflectionEdit = false
 
     private var personalValues: [PersonalValue] {
         personalValueViewModel.activePersonalValues
@@ -149,15 +147,6 @@ struct LifeItemEditView: View {
                         
                         Text(reflection.text)
                             .lineLimit(3)
-                    }
-                    .swipeActions(edge: .leading) {
-                        Button {
-                            reflectionToEdit = reflection
-                            isShowingReflectionEdit = true
-                        } label: {
-                            Image(systemName: "pencil")
-                        }
-                        .tint(.blue)
                     }
                     .swipeActions(edge: .trailing) {
                         Button(role: .destructive) {
