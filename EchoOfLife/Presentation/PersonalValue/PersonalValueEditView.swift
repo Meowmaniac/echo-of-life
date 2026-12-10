@@ -9,7 +9,7 @@ import SwiftUI
 
 struct PersonalValueEditView: View {
     @Environment(\.dismiss) private var dismiss
-    @Bindable var personalValue: PersonalValue
+    let personalValue: PersonalValue
     
     let viewModel: PersonalValueViewModel
     
@@ -30,27 +30,16 @@ struct PersonalValueEditView: View {
         NavigationStack {
             Form {
                 Section("Value") {
-                    TextField("Name", text: $personalValue.name)
-                    TextField(
-                        "Details",
-                        text: Binding(
-                            get: { personalValue.details ?? ""},
-                            set: { personalValue.details = $0.isEmpty ? nil : $0 }
-                        )
-                    )
-                    
+                    TextField("Name", text: $name)
+                    TextField("Details", text: $details)
                 }
                 HStack {
                     Text("Archive")
                     Spacer()
                     Button {
-                        if personalValue.archivedAt == nil {
-                            personalValue.archivedAt = Date()
-                        } else {
-                            personalValue.archivedAt = nil
-                        }
+                        archivedAt = archivedAt == nil ? Date() : nil
                     } label: {
-                        Image(systemName: personalValue.archivedAt != nil ? "archivebox.fill" : "archivebox")
+                        Image(systemName: archivedAt != nil ? "archivebox.fill" : "archivebox")
                     }
                 }
             }
