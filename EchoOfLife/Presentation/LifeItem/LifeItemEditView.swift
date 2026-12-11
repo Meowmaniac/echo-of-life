@@ -16,6 +16,7 @@ struct LifeItemEditView: View {
     let reflectionViewModel: ReflectionViewModel
 
     @State private var reflectionText = ""
+    @State private var error: DataError?
 
     private var personalValues: [PersonalValue] {
         personalValueViewModel.activePersonalValues
@@ -167,9 +168,14 @@ struct LifeItemEditView: View {
                     }
                 }
             }
+            .errorAlert(error: $error)
             .task {
                 personalValueViewModel.loadActivePersonalValues()
-                reflectionViewModel.loadReflections()
+                do {
+                    try reflectionViewModel.loadReflections()
+                } catch {
+                    self.error = error as? DataError
+                }
             }
         }
     }
@@ -189,17 +195,22 @@ struct LifeItemEditView: View {
 
         guard !text.isEmpty else { return }
 
-        reflectionViewModel.saveReflection(
-            Reflection(text: text, lifeItem: lifeItem)
-        )
-
-        if reflectionViewModel.errorMessage == nil {
+        do {
+            try reflectionViewModel.saveReflection(
+                Reflection(text: text, lifeItem: lifeItem)
+            )
             reflectionText = ""
+        } catch {
+            self.error = error as? DataError
         }
     }
 
     private func deleteReflection(_ reflection: Reflection) {
-        reflectionViewModel.deleteReflection(reflection)
+        do {
+            try reflectionViewModel.deleteReflection(reflection)
+        } catch {
+            self.error = error as? DataError
+        }
     }
 }
 

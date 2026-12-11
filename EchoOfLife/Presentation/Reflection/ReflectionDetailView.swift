@@ -11,8 +11,10 @@ struct ReflectionDetailView: View {
     @Environment(\.dismiss) private var dismiss
 
     let reflection: Reflection
+    let viewModel: ReflectionViewModel
     let onEdit: () -> Void
-    let onDelete: () -> Void
+
+    @State private var error: DataError?
 
     var body: some View {
         NavigationStack {
@@ -99,13 +101,18 @@ struct ReflectionDetailView: View {
 
                 ToolbarItem(placement: .topBarTrailing) {
                     Button(role: .destructive) {
-                        onDelete()
-                        dismiss()
+                        do {
+                            try viewModel.deleteReflection(reflection)
+                            dismiss()
+                        } catch {
+                            self.error = error as? DataError
+                        }
                     } label: {
                         Image(systemName: "trash")
                     }
                 }
             }
+            .errorAlert(error: $error)
         }
     }
 }
@@ -113,7 +120,7 @@ struct ReflectionDetailView: View {
 #Preview {
     ReflectionDetailView(
         reflection: PreviewData.reflection,
-        onEdit: {},
-        onDelete: {}
+        viewModel: PreviewData.reflectionViewModel,
+        onEdit: {}
     )
 }

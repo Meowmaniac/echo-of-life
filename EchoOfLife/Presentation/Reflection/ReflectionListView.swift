@@ -12,6 +12,7 @@ struct ReflectionListView: View {
     
     @State private var showCreate: Bool = false
     @State private var reflectionToEdit: Reflection?
+    @State private var error: DataError?
     
     private var reflections: [Reflection] {
         viewModel.reflections
@@ -27,8 +28,8 @@ struct ReflectionListView: View {
                 NavigationLink {
                     ReflectionDetailView(
                         reflection: reflection,
-                        onEdit: { reflectionToEdit = reflection },
-                        onDelete: { viewModel.deleteReflection(reflection) }
+                        viewModel: viewModel,
+                        onEdit: { reflectionToEdit = reflection }
                     )
                 } label : {
                     VStack(alignment: .leading, spacing: 8) {
@@ -42,7 +43,11 @@ struct ReflectionListView: View {
                 }
                 .swipeActions(edge: .trailing) {
                     Button {
-                        viewModel.deleteReflection(reflection)
+                        do {
+                            try viewModel.deleteReflection(reflection)
+                        } catch {
+                            self.error = error as? DataError
+                        }
                     } label: {
                         Image(systemName: "trash")
                     }
@@ -68,15 +73,18 @@ struct ReflectionListView: View {
                 }
             }
             .sheet(isPresented: $showCreate) {
-                ReflectionCreateView { newReflection in
-                    viewModel.saveReflection(newReflection)
-                }
+                ReflectionCreateView(viewModel: viewModel)
             }
             .sheet(item: $reflectionToEdit) { reflection in
                 ReflectionEditView(viewModel: viewModel, reflection: reflection)
             }
+            .errorAlert(error: $error)
             .task {
-                viewModel.loadReflections()
+                do {
+                    try viewModel.loadReflections()
+                } catch {
+                    self.error = error as? DataError
+                }
             }
         }
     }

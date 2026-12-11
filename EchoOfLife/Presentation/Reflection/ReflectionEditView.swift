@@ -17,6 +17,7 @@ struct ReflectionEditView: View {
     @State private var isPeriod: Bool
     @State private var periodStart: Date
     @State private var period: ReflectionPeriod
+    @State private var error: DataError?
     
     init(viewModel: ReflectionViewModel, reflection: Reflection) {
         self.viewModel = viewModel
@@ -61,11 +62,16 @@ struct ReflectionEditView: View {
                         reflection.periodStart = isPeriod ? periodStart : nil
                         reflection.period = isPeriod ? period : nil
                         
-                        viewModel.saveReflection(reflection)
-                        dismiss()
+                        do {
+                            try viewModel.saveReflection(reflection)
+                            dismiss()
+                        } catch {
+                            self.error = error as? DataError
+                        }
                     }
                 }
             }
+            .errorAlert(error: $error)
         }
     }
 }

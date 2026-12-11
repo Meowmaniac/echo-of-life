@@ -18,6 +18,7 @@ struct LifeItemDetailView: View {
     @State private var isShowingDeleteConfirmation = false
     
     @State private var reflectionToEdit: Reflection?
+    @State private var error: DataError?
     
     var body: some View {
         ScrollView {
@@ -89,11 +90,9 @@ struct LifeItemDetailView: View {
                             NavigationLink {
                                 ReflectionDetailView(
                                     reflection: reflection,
+                                    viewModel: reflectionViewModel,
                                     onEdit: {
                                         reflectionToEdit = reflection
-                                    },
-                                    onDelete: {
-                                        reflectionViewModel.deleteReflection(reflection)
                                     }
                                 )
                             } label: {
@@ -163,8 +162,13 @@ struct LifeItemDetailView: View {
             .sheet(item: $reflectionToEdit) { reflection in
                 ReflectionEditView(viewModel: reflectionViewModel, reflection: reflection)
             }
+            .errorAlert(error: $error)
             .task {
-                reflectionViewModel.loadReflections()
+                do {
+                    try reflectionViewModel.loadReflections()
+                } catch {
+                    self.error = error as? DataError
+                }
             }
         }
     }

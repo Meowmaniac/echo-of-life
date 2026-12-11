@@ -12,18 +12,16 @@ final class ReflectionViewModel {
     private let repository: ReflectionRepository
 
     private(set) var reflections: [Reflection] = []
-    var errorMessage: String?
 
     init(repository: ReflectionRepository) {
         self.repository = repository
     }
 
-    func loadReflections() {
+    func loadReflections() throws {
         do {
-            errorMessage = nil
             reflections = try repository.fetchAll()
         } catch {
-            errorMessage = error.localizedDescription
+            throw DataError.loadFailed
         }
     }
 
@@ -31,23 +29,21 @@ final class ReflectionViewModel {
         reflections.filter { $0.lifeItem?.id == lifeItem.id }
     }
 
-    func saveReflection(_ reflection: Reflection) {
+    func saveReflection(_ reflection: Reflection) throws {
         do {
-            errorMessage = nil
             try repository.save(reflection)
-            loadReflections()
         } catch {
-            errorMessage = error.localizedDescription
+            throw DataError.saveFailed
         }
+        try loadReflections()
     }
 
-    func deleteReflection(_ reflection: Reflection) {
+    func deleteReflection(_ reflection: Reflection) throws {
         do {
-            errorMessage = nil
             try repository.delete(reflection)
-            loadReflections()
         } catch {
-            errorMessage = error.localizedDescription
+            throw DataError.deleteFailed
         }
+        try loadReflections()
     }
 }

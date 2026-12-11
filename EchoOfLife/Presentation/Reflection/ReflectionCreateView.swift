@@ -13,8 +13,9 @@ struct ReflectionCreateView: View {
     @State private var periodStart: Date = Date()
     @State private var period: ReflectionPeriod = .day
     @State private var isPeriod: Bool = false
+    @State private var error: DataError?
     
-    let onSave: (Reflection) -> Void
+    let viewModel: ReflectionViewModel
     
     var body: some View {
         NavigationStack {
@@ -54,15 +55,20 @@ struct ReflectionCreateView: View {
                             period: isPeriod ? period : nil,
                             periodStart: isPeriod ? periodStart : nil
                         )
-                        onSave(reflection)
-                        dismiss()
+                        do {
+                            try viewModel.saveReflection(reflection)
+                            dismiss()
+                        } catch {
+                            self.error = error as? DataError
+                        }
                     }
                 }
             }
+            .errorAlert(error: $error)
         }
     }
 }
 
 #Preview {
-    ReflectionCreateView(onSave: { _ in })
+    ReflectionCreateView(viewModel: PreviewData.reflectionViewModel)
 }
