@@ -152,10 +152,11 @@ struct LifeItemDetailView: View {
                 titleVisibility: .visible
             ) {
                 Button("Delete", role: .destructive) {
-                    viewModel.deleteLifeItem(lifeItem)
-                    
-                    if viewModel.errorMessage == nil {
+                    do {
+                        try viewModel.deleteLifeItem(lifeItem)
                         dismiss()
+                    } catch {
+                        self.error = error as? DataError
                     }
                 }
             }

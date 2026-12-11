@@ -160,10 +160,11 @@ struct LifeItemEditView: View {
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") {
-                        viewModel.saveLifeItem(lifeItem)
-
-                        if viewModel.errorMessage == nil {
+                        do {
+                            try viewModel.saveLifeItem(lifeItem)
                             dismiss()
+                        } catch {
+                            self.error = error as? DataError
                         }
                     }
                 }

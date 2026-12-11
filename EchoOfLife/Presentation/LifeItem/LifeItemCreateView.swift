@@ -130,8 +130,11 @@ struct LifeItemCreateView: View {
                             personalValues: selectedPersonalValues
                         )
 
-                        if viewModel.createLifeItem(item, reflectionText: reflectionText) {
+                        do {
+                            try viewModel.createLifeItem(item, reflectionText: reflectionText)
                             dismiss()
+                        } catch {
+                            self.error = error as? DataError
                         }
                     }
                     .disabled(title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)

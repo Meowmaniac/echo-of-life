@@ -15,6 +15,7 @@ struct LifeItemListView: View {
     @State var showCreate = false
     @State private var itemToEdit: LifeItem?
     @State private var selectedType: LifeItemType?
+    @State private var error: DataError?
     
     var lifeItems: [LifeItem] {
         viewModel.lifeItems
@@ -59,7 +60,11 @@ struct LifeItemListView: View {
                             }
                             Spacer()
                             Button {
-                                viewModel.toggleAchievement(for: lifeItem)
+                                do {
+                                    try viewModel.toggleAchievement(for: lifeItem)
+                                } catch {
+                                    self.error = error as? DataError
+                                }
                             } label: {
                                 Image(
                                     systemName: lifeItem.isAchievement
@@ -128,14 +133,23 @@ struct LifeItemListView: View {
                 reflectionViewModel: reflectionViewModel
             )
         }
+        .errorAlert(error: $error)
         .task {
-            viewModel.loadLifeItems()
+            do {
+                try viewModel.loadLifeItems()
+            } catch {
+                self.error = error as? DataError
+            }
         }
     }
     
     private func deleteAction(item: LifeItem) -> some View {
         Button(action: {
-            viewModel.deleteLifeItem(item)
+            do {
+                try viewModel.deleteLifeItem(item)
+            } catch {
+                self.error = error as? DataError
+            }
         }) {
             Image(systemName: "trash")
         }

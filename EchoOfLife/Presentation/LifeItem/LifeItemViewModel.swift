@@ -11,68 +11,55 @@ import Foundation
 final class LifeItemViewModel {
     private let repository: LifeItemRepository
     var lifeItems: [LifeItem] = []
-    var errorMessage: String?
     
     init(repository: LifeItemRepository) {
         self.repository = repository
     }
     
-    func loadLifeItems() {
+    func loadLifeItems() throws {
         do {
-            errorMessage = nil
             lifeItems = try repository.fetchAll()
         } catch {
-            errorMessage = error.localizedDescription
+            throw DataError.loadFailed
         }
     }
     
-    func saveLifeItem(_ lifeItem: LifeItem) {
+    func saveLifeItem(_ lifeItem: LifeItem) throws {
         do {
-            errorMessage = nil
             try repository.save(lifeItem)
-            loadLifeItems()
         } catch {
-            errorMessage = error.localizedDescription
+            throw DataError.saveFailed
         }
+        try loadLifeItems()
     }
     
     /// Saves a new life item together with its first reflection, if there is one.
-    /// Returns `false` if saving failed.
-    func createLifeItem(_ lifeItem: LifeItem, reflectionText: String) -> Bool {
+    func createLifeItem(_ lifeItem: LifeItem, reflectionText: String) throws {
         let text = reflectionText.trimmingCharacters(in: .whitespacesAndNewlines)
         if !text.isEmpty {
             lifeItem.reflections.append(Reflection(text: text))
         }
         
-        do {
-            errorMessage = nil
-            try repository.save(lifeItem)
-        } catch {
-            errorMessage = error.localizedDescription
-            return false
-        }
-        
-        loadLifeItems()
-        return true
+        try saveLifeItem(lifeItem)
     }
     
-    func deleteLifeItem(_ lifeItem: LifeItem) {
+    func deleteLifeItem(_ lifeItem: LifeItem) throws {
         do {
-            errorMessage = nil
             try repository.delete(lifeItem)
-            loadLifeItems()
         } catch {
-            errorMessage = error.localizedDescription
+            throw DataError.deleteFailed
         }
+        try loadLifeItems()
     }
     
-    func toggleAchievement(for lifeItem: LifeItem) {
+    func toggleAchievement(for lifeItem: LifeItem) throws {
+        lifeItem.isAchievement.toggle()
+        
         do {
-            errorMessage = nil
-            lifeItem.isAchievement.toggle()
             try repository.save(lifeItem)
         } catch {
-            errorMessage = error.localizedDescription
+            lifeItem.isAchievement.toggle()
+            throw DataError.saveFailed
         }
     }
 }
