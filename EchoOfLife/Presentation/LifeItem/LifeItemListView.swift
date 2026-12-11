@@ -116,11 +116,9 @@ struct LifeItemListView: View {
         }
         .sheet(isPresented: $showCreate) {
             LifeItemCreateView(
-                personalValueViewModel: personalValueViewModel,
-                reflectionViewModel: reflectionViewModel
-            ) { item in
-                viewModel.saveLifeItem(item)
-            }
+                viewModel: viewModel,
+                personalValueViewModel: personalValueViewModel
+            )
         }
         .sheet(item: $itemToEdit) { item in
             LifeItemEditView(

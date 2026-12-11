@@ -10,8 +10,8 @@ import SwiftUI
 struct LifeItemCreateView: View {
     @Environment(\.dismiss) private var dismiss
 
+    let viewModel: LifeItemViewModel
     let personalValueViewModel: PersonalValueViewModel
-    let reflectionViewModel: ReflectionViewModel
 
     private var personalValues: [PersonalValue] {
         personalValueViewModel.activePersonalValues
@@ -25,8 +25,6 @@ struct LifeItemCreateView: View {
     @State private var dateOccurred = Date()
     @State private var selectedPersonalValues: [PersonalValue] = []
     @State private var reflectionText = ""
-
-    let onSave: (LifeItem) -> Void
 
     var body: some View {
         NavigationStack {
@@ -131,16 +129,9 @@ struct LifeItemCreateView: View {
                             personalValues: selectedPersonalValues
                         )
 
-                        onSave(item)
-                        
-                        let text = reflectionText.trimmingCharacters(in: .whitespacesAndNewlines)
-                        if !text.isEmpty {
-                            reflectionViewModel.saveReflection(
-                                Reflection(text: text, lifeItem: item)
-                            )
+                        if viewModel.createLifeItem(item, reflectionText: reflectionText) {
+                            dismiss()
                         }
-
-                        dismiss()
                     }
                     .disabled(title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 }
@@ -162,8 +153,7 @@ struct LifeItemCreateView: View {
 
 #Preview {
     LifeItemCreateView(
-        personalValueViewModel: PreviewData.personalValueViewModel,
-        reflectionViewModel: PreviewData.reflectionViewModel,
-        onSave: { _ in }
+        viewModel: PreviewData.lifeItemViewModel,
+        personalValueViewModel: PreviewData.personalValueViewModel
     )
 }
