@@ -16,7 +16,8 @@ struct PersonalValueDetailView: View {
     let reflectionViewModel: ReflectionViewModel
     
     let onEdit: () -> Void
-    let onDelete: () -> Void
+
+    @State private var error: DataError?
     
     var body: some View {
         NavigationStack {
@@ -95,13 +96,18 @@ struct PersonalValueDetailView: View {
                 
                 ToolbarItem(placement: .topBarTrailing) {
                     Button(role: .destructive) {
-                        onDelete()
-                        dismiss()
+                        do {
+                            try personalValueViewModel.deletePersonalValue(personalValue)
+                            dismiss()
+                        } catch {
+                            self.error = error as? DataError
+                        }
                     } label: {
                         Image(systemName: "trash")
                     }
                 }
             }
+            .errorAlert(error: $error)
         }
     }
 }
@@ -112,7 +118,6 @@ struct PersonalValueDetailView: View {
         lifeItemViewModel: PreviewData.lifeItemViewModel,
         personalValueViewModel: PreviewData.personalValueViewModel,
         reflectionViewModel: PreviewData.reflectionViewModel,
-        onEdit: {},
-        onDelete: {}
+        onEdit: {}
     )
 }

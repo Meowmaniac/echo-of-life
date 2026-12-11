@@ -15,6 +15,7 @@ struct PersonalValueListView: View {
     @State var showCreate: Bool = false
     @State var personalValueToEdit: PersonalValue?
     @State private var showArchived: Bool = false
+    @State private var error: DataError?
     
     private var personalValues: [PersonalValue] {
         viewModel.personalValues
@@ -41,15 +42,18 @@ struct PersonalValueListView: View {
                         lifeItemViewModel: lifeItemViewModel,
                         personalValueViewModel: viewModel,
                         reflectionViewModel: reflectionViewModel,
-                        onEdit: { personalValueToEdit = personalValue },
-                        onDelete: { viewModel.deletePersonalValue(personalValue) }
+                        onEdit: { personalValueToEdit = personalValue }
                     )
                 } label: {
                     Text(personalValue.name)
                 }
                 .swipeActions(edge: .trailing) {
                     Button {
-                        viewModel.deletePersonalValue(personalValue)
+                        do {
+                            try viewModel.deletePersonalValue(personalValue)
+                        } catch {
+                            self.error = error as? DataError
+                        }
                     } label: {
                         Image(systemName: "trash")
                     }
@@ -82,15 +86,18 @@ struct PersonalValueListView: View {
                 }
             }
             .sheet(isPresented: $showCreate) {
-                PersonalValueCreateView { newPersonalValue in
-                    viewModel.savePersonalValue(newPersonalValue)
-                }
+                PersonalValueCreateView(viewModel: viewModel)
             }
             .sheet(item: $personalValueToEdit) { personalValue in
                 PersonalValueEditView(personalValue: personalValue, viewModel: viewModel)
             }
+            .errorAlert(error: $error)
             .task {
-                viewModel.loadPersonalValues()
+                do {
+                    try viewModel.loadPersonalValues()
+                } catch {
+                    self.error = error as? DataError
+                }
             }
         }
     }

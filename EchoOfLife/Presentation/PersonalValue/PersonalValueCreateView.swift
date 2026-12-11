@@ -12,8 +12,9 @@ struct PersonalValueCreateView: View {
     
     @State private var name: String = ""
     @State private var details: String = ""
+    @State private var error: DataError?
     
-    let onSave: (PersonalValue) -> Void
+    let viewModel: PersonalValueViewModel
     
     var body: some View {
         NavigationStack {
@@ -33,15 +34,20 @@ struct PersonalValueCreateView: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save") {
                         let personalValue = PersonalValue(name: name, details: details)
-                        onSave(personalValue)
-                        dismiss()
+                        do {
+                            try viewModel.savePersonalValue(personalValue)
+                            dismiss()
+                        } catch {
+                            self.error = error as? DataError
+                        }
                     }
                 }
             }
+            .errorAlert(error: $error)
         }
     }
 }
 
 #Preview {
-    PersonalValueCreateView(onSave: { _ in })
+    PersonalValueCreateView(viewModel: PreviewData.personalValueViewModel)
 }

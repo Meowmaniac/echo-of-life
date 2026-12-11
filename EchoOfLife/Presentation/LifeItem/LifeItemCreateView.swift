@@ -25,6 +25,7 @@ struct LifeItemCreateView: View {
     @State private var dateOccurred = Date()
     @State private var selectedPersonalValues: [PersonalValue] = []
     @State private var reflectionText = ""
+    @State private var error: DataError?
 
     var body: some View {
         NavigationStack {
@@ -136,8 +137,13 @@ struct LifeItemCreateView: View {
                     .disabled(title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 }
             }
+            .errorAlert(error: $error)
             .task {
-                personalValueViewModel.loadActivePersonalValues()
+                do {
+                    try personalValueViewModel.loadActivePersonalValues()
+                } catch {
+                    self.error = error as? DataError
+                }
             }
         }
     }

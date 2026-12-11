@@ -170,8 +170,8 @@ struct LifeItemEditView: View {
             }
             .errorAlert(error: $error)
             .task {
-                personalValueViewModel.loadActivePersonalValues()
                 do {
+                    try personalValueViewModel.loadActivePersonalValues()
                     try reflectionViewModel.loadReflections()
                 } catch {
                     self.error = error as? DataError

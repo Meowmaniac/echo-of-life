@@ -16,6 +16,7 @@ struct PersonalValueEditView: View {
     @State private var name: String
     @State private var details: String
     @State private var archivedAt: Date?
+    @State private var error: DataError?
     
     init(personalValue: PersonalValue, viewModel: PersonalValueViewModel) {
         self.personalValue = personalValue
@@ -50,11 +51,16 @@ struct PersonalValueEditView: View {
                         personalValue.details = details.isEmpty ? nil : details
                         personalValue.archivedAt = archivedAt
                         
-                        viewModel.savePersonalValue(personalValue)
-                        dismiss()
+                        do {
+                            try viewModel.savePersonalValue(personalValue)
+                            dismiss()
+                        } catch {
+                            self.error = error as? DataError
+                        }
                     }
                 }
             }
+            .errorAlert(error: $error)
         }
     }
 }
