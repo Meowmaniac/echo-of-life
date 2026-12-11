@@ -19,12 +19,6 @@ struct LifeItemDetailView: View {
     
     @State private var reflectionToEdit: Reflection?
     
-    private var linkedReflections: [Reflection] {
-        reflectionViewModel.reflections.filter {
-            $0.lifeItem?.id == lifeItem.id
-        }
-    }
-    
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
@@ -87,11 +81,11 @@ struct LifeItemDetailView: View {
                     Text("Reflections")
                         .font(.headline)
                     
-                    if linkedReflections.isEmpty {
+                    if reflectionViewModel.lifeItemReflections(for: lifeItem).isEmpty {
                         Text("No reflections yet")
                             .foregroundStyle(.secondary)
                     } else {
-                        ForEach(linkedReflections, id: \.id) { reflection in
+                        ForEach(reflectionViewModel.lifeItemReflections(for: lifeItem), id: \.id) { reflection in
                             NavigationLink {
                                 ReflectionDetailView(
                                     reflection: reflection,

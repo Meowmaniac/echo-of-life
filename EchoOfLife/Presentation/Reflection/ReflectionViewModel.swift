@@ -27,6 +27,10 @@ final class ReflectionViewModel {
         }
     }
 
+    func lifeItemReflections(for lifeItem: LifeItem) -> [Reflection] {
+        reflections.filter { $0.lifeItem?.id == lifeItem.id }
+    }
+
     func saveReflection(_ reflection: Reflection) {
         do {
             errorMessage = nil

@@ -21,10 +21,6 @@ struct LifeItemEditView: View {
         personalValueViewModel.activePersonalValues
     }
 
-    private var linkedReflections: [Reflection] {
-        reflectionViewModel.reflections.filter { $0.lifeItem?.id == lifeItem.id }
-    }
-    
     var body: some View {
         NavigationStack {
             Form {
@@ -136,7 +132,7 @@ struct LifeItemEditView: View {
                     }
                 }
                 
-                ForEach(linkedReflections, id: \.id) { reflection in
+                ForEach(reflectionViewModel.lifeItemReflections(for: lifeItem), id: \.id) { reflection in
                     VStack(alignment: .leading, spacing: 6) {
                         Text(
                             reflection.createdAt,
